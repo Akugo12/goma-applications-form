@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Goma Vocational Training Centre - Application</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    body { background:#f8f9fa; font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; }
+    .container { max-width:1000px; margin:auto; }
+    .letterhead { display:flex; gap:1rem; align-items:center; margin-bottom:1rem; background:#fff;padding:1rem;border-radius:8px; box-shadow:0 2px 6px rgba(0,0,0,0.04); }
+    .letterhead img{ max-width:110px; }
+    .letterhead h1{ margin:0; font-size:1.25rem; color:#003366; }
+    .letterhead p{ margin:0; color:#444; font-size:.95rem; }
+    .form-section { background:#fff; padding:1.25rem; margin-bottom:1.5rem; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.06); }
+    h2{ text-align:center; color:#004085; margin:0 0 .5rem 0; }
+    .hint{ text-align:center; color:#6c757d; margin-bottom:1rem; }
+    footer{ text-align:center; color:#555; margin-top:1.5rem; font-size:.9rem; }
+    .required { color:#d00; margin-left:.25rem; }
+  </style>
+</head>
+<body>
+  <div class="container py-4">
+    <div class="letterhead">
+      <img src="logo.jpg" alt="Goma Logo (replace logo.png)" />
+      <div>
+        <h1><b>Goma Vocational Training Centre</h1>
+        <p><b>Migori Town,Kamadaga Center Along Oruba Estate, Suna-West P.O Box 171-40400</p>
+        <p style="color: #004085;"><b>Email: gomavocationalcentre@gmail.com | Tel: 0704 952 434 / 0796 834 440</p>
+      </div>
+    </div>
+
+    <h2>Application Form</h2>
+    <p class="hint">Fill all required fields (*). Submission will open WhatsApp and also allow email (EmailJS optional).</p>
+
+    <form id="applicationForm" class="needs-validation" novalidate>
+      <!-- Personal -->
+      <div class="form-section">
+        <h5>1. Personal Information</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Full name <span class="required">*</span></label><input id="fullName" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Date of birth <span class="required">*</span></label><input id="dob" type="date" class="form-control" required></div>
+          <div class="col-md-4"><label class="form-label">Gender <span class="required">*</span></label>
+            <select id="gender" class="form-select" required><option value="">-- Select --</option><option>Male</option><option>Female</option><option>Other</option></select></div>
+          <div class="col-md-4"><label class="form-label">Nationality <span class="required">*</span></label><input id="nationality" class="form-control" value="Kenyan" required></div>
+          <div class="col-md-4"><label class="form-label">National ID / Passport <span class="required">*</span></label><input id="idNumber" class="form-control" required></div>
+        </div>
+      </div>
+
+      <!-- Contact -->
+      <div class="form-section">
+        <h5>2. Contact Information</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Email <span class="required">*</span></label><input id="email" type="email" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Phone / WhatsApp <span class="required">*</span></label><input id="phone" class="form-control" placeholder="07XXXXXXXX" required></div>
+          <div class="col-12"><label class="form-label">Postal / Physical Address <span class="required">*</span></label><input id="address" class="form-control" required></div>
+        </div>
+      </div>
+
+      <!-- Residential -->
+      <div class="form-section">
+        <h5>3. Residential Information</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">County <span class="required">*</span></label>
+            <select id="county" class="form-select" required><option value="">-- Select County --</option></select>
+          </div>
+          <div class="col-md-6"><label class="form-label">Sub-County <span class="required">*</span></label>
+            <select id="subCounty" class="form-select" required disabled><option value="">-- Select Sub-County --</option></select>
+          </div>
+
+          <div class="col-md-4"><label class="form-label">Ward</label><input id="ward" class="form-control" placeholder="Enter ward"></div>
+          <div class="col-md-4"><label class="form-label">Location</label><input id="location" class="form-control" placeholder="Enter location"></div>
+          <div class="col-md-4"><label class="form-label">Sub-Location</label><input id="subLocation" class="form-control" placeholder="Enter sub-location"></div>
+          <div class="col-md-12"><label class="form-label">Village</label><input id="village" class="form-control" placeholder="Enter village"></div>
+        </div>
+      </div>
+
+      <!-- Guardian -->
+      <div class="form-section">
+        <h5>4. Parent / Guardian</h5>
+        <div class="row g-3">
+          <div class="col-md-6"><label class="form-label">Guardian name <span class="required">*</span></label><input id="guardianName" class="form-control" required></div>
+          <div class="col-md-6"><label class="form-label">Guardian contact <span class="required">*</span></label><input id="guardianContact" class="form-control" required></div>
+        </div>
+      </div>
+
+      <!-- Admission -->
+      <div class="form-section">
+        <h5>5. Admission & Course</h5>
+        <div class="row g-3">
+          <div class="col-md-4"><label class="form-label">Intended intake (month/year) <span class="required">*</span></label><input id="intake" type="month" class="form-control" required></div>
+          <div class="col-md-4"><label class="form-label">Mode of study <span class="required">*</span></label>
+            <select id="modeOfStudy" class="form-select" required><option value="">-- Select --</option><option>Full-time</option><option>Part-time</option><option>Online / Distance</option></select></div>
+          <div class="col-md-4"><label class="form-label">Mode of payment <span class="required">*</span></label>
+            <select id="paymentMode" class="form-select" required><option value="">-- Select --</option><option>M-Pesa</option><option>Bank Transfer</option><option>Cash</option><option>Scholarship</option><option>Installments</option></select></div>
+
+          <div class="col-12"><label class="form-label">Preferred Course <span class="required">*</span></label>
+            <select id="course" class="form-select" required>
+              <option value="">-- Select Course --</option>
+              <option>Fashion Design & Garment Making</option>
+              <option>Electrical & Electronics</option>
+              <option>Information Communication Technology</option>
+              <option>Hairdressing & Beauty Therapy</option>
+              <option>Knitting & Embroidery</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes -->
+      <div class="form-section">
+        <h5>6. Additional Information</h5>
+        <textarea id="notes" class="form-control" rows="4" placeholder="Any notes (optional)"></textarea>
+      </div>
+
+      <div class="text-center mb-3"><button type="submit" class="btn btn-success btn-lg">Submit (WhatsApp)</button></div>
+    </form>
+
+    <footer>&copy; 2025 Goma Vocational Training Centre • Migori Town</footer>
+  </div>
+
+  <script>
+  document.addEventListener('DOMContentLoaded', function () {
+    try {
+      const WHATSAPP_NUMBER = "254704952434"; // your number
+
+      // safe list: array of [county, [subcounty,...]]
+      const KENYA_ENTRIES = [
+        ["Baringo", ["Baringo Central","Baringo North","Baringo South","Eldama Ravine","Mogotio","Tiaty"]],
+        ["Bomet", ["Bomet Central","Bomet East","Chepalungu","Konoin","Sotik"]],
+        ["Bungoma", ["Bumula","Kabuchai","Kanduyi","Kimilili","Mt Elgon","Sirisia","Tongaren","Webuye East","Webuye West"]],
+        ["Busia", ["Budalangi","Butula","Funyula","Matayos","Nambale","Teso North","Teso South"]],
+        ["Elgeyo-Marakwet", ["Keiyo North","Keiyo South","Marakwet East","Marakwet West"]],
+        ["Embu", ["Manyatta","Mbeere North","Mbeere South","Runyenjes"]],
+        ["Garissa", ["Balambala","Dadaab","Fafi","Garissa Township","Hulugho","Ijara","Lagdera"]],
+        ["Homa Bay", ["Homa Bay Town","Kabondo Kasipul","Karachuonyo","Kasipul","Mbita","Ndhiwa","Rangwe","Suba"]],
+        ["Isiolo", ["Isiolo","Garbatulla","Merti"]],
+        ["Kajiado", ["Isinya","Kajiado Central","Kajiado East","Kajiado North","Kajiado West","Loitokitok"]],
+        ["Kakamega", ["Butere","Ikolomani","Khwisero","Likuyani","Lugari","Lurambi","Malava","Matungu","Mumias East","Mumias West","Navakholo","Shinyalu"]],
+        ["Kericho", ["Ainamoi","Belgut","Bureti","Kipkelion East","Kipkelion West","Sigowet-Soin"]],
+        ["Kiambu", ["Gatundu North","Gatundu South","Githunguri","Juja","Kabete","Kiambaa","Kiambu Town","Kikuyu","Lari","Limuru","Ruiru","Thika Town"]],
+        ["Kilifi", ["Ganze","Kaloleni","Kilifi North","Kilifi South","Magarini","Malindi","Rabai"]],
+        ["Kirinyaga", ["Gichugu","Kirinyaga Central","Mwea East","Mwea West","Ndia"]],
+        ["Kisii", ["Bobasi","Bomachoge Borabu","Bomachoge Chache","Kitutu Chache North","Kitutu Chache South","Nyaribari Chache","Nyaribari Masaba","South Mugirango"]],
+        ["Kisumu", ["Kisumu Central","Kisumu East","Kisumu West","Muhoroni","Nyakach","Nyando","Seme"]],
+        ["Kitui", ["Kitui Central","Kitui East","Kitui Rural","Kitui South","Kitui West","Mwingi Central","Mwingi North","Mwingi West"]],
+        ["Kwale", ["Kinango","Lungalunga","Matuga","Msambweni"]],
+        ["Laikipia", ["Laikipia East","Laikipia North","Laikipia West"]],
+        ["Lamu", ["Lamu East","Lamu West"]],
+        ["Machakos", ["Kangundo","Kathiani","Machakos Town","Masinga","Matungulu","Mavoko","Mwala","Yatta"]],
+        ["Makueni", ["Kaiti","Kibwezi East","Kibwezi West","Kilome","Makueni","Mbooni"]],
+        ["Mandera", ["Banissa","Lafey","Mandera East","Mandera North","Mandera South","Mandera West"]],
+        ["Marsabit", ["Laisamis","Moyale","North Horr","Saku"]],
+        ["Meru", ["Buuri","Igembe Central","Igembe North","Igembe South","Imenti Central","Imenti North","Imenti South","Tigania East","Tigania West"]],
+        ["Migori", ["Awendo","Kuria East","Kuria West","Nyatike","Rongo","Suna East","Suna West","Uriri"]],
+        ["Mombasa", ["Changamwe","Jomvu","Kisauni","Likoni","Mvita","Nyali"]],
+        ["Murang'a", ["Gatanga","Kandara","Kangema","Kigumo","Kiharu","Maragwa","Mathioya"]],
+        ["Nairobi", ["Dagoretti North","Dagoretti South","Embakasi Central","Embakasi East","Embakasi North","Embakasi South","Embakasi West","Kamukunji","Kasarani","Kibra","Langata","Makadara","Mathare","Roysambu","Ruaraka","Starehe","Westlands"]],
+        ["Nakuru", ["Bahati","Gilgil","Kuresoi North","Kuresoi South","Molo","Naivasha","Nakuru Town East","Nakuru Town West","Njoro","Rongai","Subukia"]],
+        ["Nandi", ["Aldai","Chesumei","Emgwen","Mosop","Nandi Hills","Tinderet"]],
+        ["Narok", ["Emurua Dikirr","Kilgoris","Narok East","Narok North","Narok South","Narok West"]],
+        ["Nyamira", ["Borabu","Kitutu Masaba","North Mugirango","West Mugirango"]],
+        ["Nyandarua", ["Kinangop","Ndaragwa","Ol Kalou","Ol Jorok"]],
+        ["Nyeri", ["Kieni East","Kieni West","Mathira East","Mathira West","Mukurweini","Nyeri Town","Othaya","Tetu"]],
+        ["Samburu", ["Samburu East","Samburu North","Samburu West"]],
+        ["Siaya", ["Alego Usonga","Bondo","Gem","Rarieda","Ugenya","Ugunja"]],
+        ["Taita-Taveta", ["Mwatate","Taveta","Voi","Wundanyi"]],
+        ["Tana River", ["Bura","Galole","Garsen"]],
+        ["Tharaka-Nithi", ["Chuka/Igambang'ombe","Maara","Tharaka"]],
+        ["Trans-Nzoia", ["Cherangany","Endebess","Kiminini","Kwanza","Saboti"]],
+        ["Turkana", ["Loima","Turkana Central","Turkana East","Turkana North","Turkana South","Turkana West"]],
+        ["Uasin Gishu", ["Ainabkoi","Kapseret","Kesses","Moiben","Soy","Turbo"]],
+        ["Vihiga", ["Emuhaya","Hamisi","Luanda","Sabatia","Vihiga"]],
+        ["Wajir", ["Eldas","Tarbaj","Wajir East","Wajir North","Wajir South","Wajir West"]],
+        ["West Pokot", ["Kacheliba","Kapenguria","Pokot South","Sigor"]]
+      ];
+
+      // convert entries to an object for quick lookup
+      const KENYA = Object.fromEntries(KENYA_ENTRIES.map(([c, subs]) => [c, subs]));
+
+      // DOM refs
+      const countySel = document.getElementById('county');
+      const subCountySel = document.getElementById('subCounty');
+
+      // debug: ensure we have 47 counties
+      console.log('loaded counties:', Object.keys(KENYA).length);
+      if (Object.keys(KENYA).length !== 47) {
+        console.warn('Counties loaded:', Object.keys(KENYA).length, '- expected 47. Check KENYA_ENTRIES.');
+      }
+
+      // populate counties (sorted)
+      const countiesSorted = Object.keys(KENYA).sort((a,b)=>a.localeCompare(b));
+      countiesSorted.forEach(c => {
+        const opt = document.createElement('option');
+        opt.value = c; opt.textContent = c;
+        countySel.appendChild(opt);
+      });
+
+      // initially disable subCounty
+      subCountySel.disabled = true;
+
+      // on county change populate sub-counties
+      countySel.addEventListener('change', () => {
+        // clear
+        subCountySel.innerHTML = '';
+        const placeholder = document.createElement('option');
+        placeholder.value = ''; placeholder.textContent = '-- Select Sub-County --';
+        subCountySel.appendChild(placeholder);
+
+        const selected = countySel.value;
+        if (!selected) {
+          subCountySel.disabled = true;
+          return;
+        }
+        const subs = KENYA[selected] || [];
+        subs.sort((a,b)=>a.localeCompare(b)).forEach(sc => {
+          const opt = document.createElement('option');
+          opt.value = sc; opt.textContent = sc;
+          subCountySel.appendChild(opt);
+        });
+        subCountySel.disabled = false;
+      });
+
+      // form submit (WhatsApp only here)
+      document.getElementById('applicationForm').addEventListener('submit', function (e) {
+        e.preventDefault();
+        // basic html5 validation
+        if (!this.checkValidity()) {
+          this.classList.add('was-validated');
+          alert('Please complete required fields.');
+          return;
+        }
+        const payload = {
+          name: document.getElementById('fullName').value || '-',
+          dob: document.getElementById('dob').value || '-',
+          gender: document.getElementById('gender').value || '-',
+          nationality: document.getElementById('nationality').value || '-',
+          id: document.getElementById('idNumber').value || '-',
+          email: document.getElementById('email').value || '-',
+          phone: document.getElementById('phone').value || '-',
+          address: document.getElementById('address').value || '-',
+          county: countySel.value || '-',
+          subcounty: subCountySel.value || '-',
+          ward: document.getElementById('ward').value || '-',
+          location: document.getElementById('location').value || '-',
+          sublocation: document.getElementById('subLocation').value || '-',
+          village: document.getElementById('village').value || '-',
+          guardian: document.getElementById('guardianName').value || '-',
+          guardianContact: document.getElementById('guardianContact').value || '-',
+          intake: document.getElementById('intake').value || '-',
+          modeOfStudy: document.getElementById('modeOfStudy').value || '-',
+          paymentMode: document.getElementById('paymentMode').value || '-',
+          course: document.getElementById('course').value || '-',
+          notes: document.getElementById('notes').value || '-'
+        };
+
+        // Build WhatsApp message (encoded)
+        const lines = [
+          '*GOMA VOCATIONAL TRAINING CENTRE - APPLICATION*',
+          '',
+          `Name: ${payload.name}`,
+          `ID/Passport: ${payload.id}`,
+          `DOB: ${payload.dob}`,
+          `Gender: ${payload.gender}`,
+          `Nationality: ${payload.nationality}`,
+          '',
+          `Email: ${payload.email}`,
+          `Phone: ${payload.phone}`,
+          `Address: ${payload.address}`,
+          '',
+          `County: ${payload.county}`,
+          `Sub-county: ${payload.subcounty}`,
+          `Ward: ${payload.ward}`,
+          `Location: ${payload.location}`,
+          `Sub-location: ${payload.sublocation}`,
+          `Village: ${payload.village}`,
+          '',
+          `Guardian: ${payload.guardian} (${payload.guardianContact})`,
+          '',
+          `Intended intake: ${payload.intake}`,
+          `Mode of study: ${payload.modeOfStudy}`,
+          `Payment mode: ${payload.paymentMode}`,
+          `Preferred Course: ${payload.course}`,
+          '',
+          `Notes: ${payload.notes}`
+        ];
+        const message = encodeURIComponent(lines.join('\n'));
+        const waUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${message}`;
+        window.open(waUrl, '_blank');
+      });
+
+    } catch (err) {
+      console.error('Initialization error:', err);
+      alert('An error occurred while loading the form. Check console for details.');
+    }
+  });
+  </script>
+</body>
+</html>
